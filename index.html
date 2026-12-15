@@ -371,7 +371,6 @@ header.top.float .burger{border-color:transparent}
 :is(a,button):hover .arw .ic:first-child{transform:translateX(130%)}
 :is(a,button):hover .arw .ic+.ic{transform:none}
 .btn{transition:background .25s,color .25s,transform .25s}
-.btn:not(.ghost):hover{background:var(--pen);color:#fff}
 .btn:active{transform:scale(.97)}
 
 .next .arw{position:absolute;right:clamp(28px,5vw,56px);top:50%;width:48px;height:48px;margin-top:-24px}
@@ -383,6 +382,16 @@ a.scene{display:block;color:inherit;text-decoration:none}
 .cur{position:fixed;left:0;top:0;z-index:90;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:var(--pen);color:#fff;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;font:600 14px/1.2 var(--sans);pointer-events:none;transform:translate3d(var(--x,-200px),var(--y,-200px),0) scale(var(--s,0));opacity:0}
 .cur .ic{width:20px;height:20px;transform:rotate(-45deg)}
 @media (hover:hover) and (pointer:fine){.cur{opacity:1}a.scene{cursor:none}}
+
+/* direction-aware fill: the colour grows from where the cursor enters and leaves */
+.btn,.mailbtn{position:relative;overflow:hidden;isolation:isolate}
+.btn::before,.mailbtn::before{content:"";position:absolute;left:var(--mx,50%);top:var(--my,50%);width:var(--d,320px);height:var(--d,320px);margin:calc(var(--d,320px) / -2) 0 0 calc(var(--d,320px) / -2);border-radius:50%;background:var(--pen);transform:scale(0);transition:transform .55s cubic-bezier(.2,.8,.2,1);z-index:-1;pointer-events:none}
+.btn.fill::before,.mailbtn.fill::before{transform:scale(1)}
+.btn.fill,.mailbtn.fill{color:#fff}
+.btn.ghost::before{background:var(--ink)}
+.btn.ghost.fill{color:var(--bg)}
+@media (hover:hover){.mailbtn:hover{background:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.btn::before,.mailbtn::before{transition:none}}
 </style>
 </head>
 <body>
@@ -764,6 +773,16 @@ const go=()=>{raf||(raf=requestAnimationFrame(tick))};
 addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;ts=e.target.closest&&e.target.closest('a.scene')?1:0;if(s<.01&&ts){x=tx;y=ty}go()},{passive:true});
 addEventListener('scroll',()=>{if(ts){ts=0;go()}},{passive:true});
 document.addEventListener('pointerleave',()=>{ts=0;go()});
+})();
+
+/* direction-aware button fill */
+(()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+const at=(b,e)=>{const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ b.style.setProperty('--mx',x+'px');b.style.setProperty('--my',y+'px');
+ b.style.setProperty('--d',2*Math.hypot(Math.max(x,r.width-x),Math.max(y,r.height-y))+4+'px')};
+document.querySelectorAll('.btn,.mailbtn').forEach(b=>{if(b.closest('.wire'))return;
+ b.addEventListener('pointerenter',e=>{b.classList.remove('fill');at(b,e);b.offsetWidth;b.classList.add('fill')});
+ b.addEventListener('pointerleave',e=>{at(b,e);b.classList.remove('fill')});});
 })();
 </script>
 </body>

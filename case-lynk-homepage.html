@@ -572,12 +572,21 @@ body{--sf:light-dark(#e3e2de,#1d1e21)}
 :is(a,button):hover .arw .ic:first-child{transform:translateX(130%)}
 :is(a,button):hover .arw .ic+.ic{transform:none}
 .btn{transition:background .25s,color .25s,transform .25s}
-.btn:not(.ghost):hover{background:var(--pen);color:#fff}
 .btn:active{transform:scale(.97)}
 
 .next .arw{position:absolute;right:clamp(28px,5vw,56px);top:50%;width:48px;height:48px;margin-top:-24px}
 .next .arw .ic{position:absolute;inset:0;right:auto;top:0;width:48px;height:48px;margin:0}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.arw .ic{transition:none}}
+
+/* direction-aware fill: the colour grows from where the cursor enters and leaves */
+.btn,.mailbtn{position:relative;overflow:hidden;isolation:isolate}
+.btn::before,.mailbtn::before{content:"";position:absolute;left:var(--mx,50%);top:var(--my,50%);width:var(--d,320px);height:var(--d,320px);margin:calc(var(--d,320px) / -2) 0 0 calc(var(--d,320px) / -2);border-radius:50%;background:var(--pen);transform:scale(0);transition:transform .55s cubic-bezier(.2,.8,.2,1);z-index:-1;pointer-events:none}
+.btn.fill::before,.mailbtn.fill::before{transform:scale(1)}
+.btn.fill,.mailbtn.fill{color:#fff}
+.btn.ghost::before{background:var(--ink)}
+.btn.ghost.fill{color:var(--bg)}
+@media (hover:hover){.mailbtn:hover{background:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.btn::before,.mailbtn::before{transition:none}}
 </style>
 </head>
 <body>
@@ -766,6 +775,16 @@ document.querySelectorAll('.vis').forEach(v=>{const bs=[...v.querySelectorAll('.
 if(!reduce){const fmt=new Intl.NumberFormat('en-US');const run=el=>{const to=+el.dataset.to,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/1200),e=1-(1-k)**3;el.textContent=fmt.format(Math.round(to*e));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
  const c=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)run(e.target)}),{threshold:.6});document.querySelectorAll('[data-to]').forEach(el=>c.observe(el))}
 }
+
+/* direction-aware button fill */
+(()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+const at=(b,e)=>{const r=b.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ b.style.setProperty('--mx',x+'px');b.style.setProperty('--my',y+'px');
+ b.style.setProperty('--d',2*Math.hypot(Math.max(x,r.width-x),Math.max(y,r.height-y))+4+'px')};
+document.querySelectorAll('.btn,.mailbtn').forEach(b=>{if(b.closest('.wire'))return;
+ b.addEventListener('pointerenter',e=>{b.classList.remove('fill');at(b,e);b.offsetWidth;b.classList.add('fill')});
+ b.addEventListener('pointerleave',e=>{at(b,e);b.classList.remove('fill')});});
+})();
 </script>
 </body>
 </html>
