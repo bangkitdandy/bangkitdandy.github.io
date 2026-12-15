@@ -197,8 +197,8 @@ footer .flogo{width:24px;height:16px;fill:currentColor;vertical-align:-3px;margi
 .chips span{display:flex;align-items:center;gap:6px}
 .info .btn{margin-top:28px;align-self:flex-start}
 /* devices */
-.phone{position:absolute;width:31%;aspect-ratio:9/19.3;background:#0f0f10;border-radius:34px;padding:7px;box-shadow:0 30px 50px -24px rgba(0,0,0,.45),inset 0 0 0 1.5px #3a3a3d}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:27px;background:#fff}
+.phone{position:absolute;width:31%;aspect-ratio:9/19.3;background:#0f0f10;border-radius:15%/7%;padding:7px;box-shadow:0 30px 50px -24px rgba(0,0,0,.45),inset 0 0 0 1.5px #3a3a3d}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:12.5%/5.9%;background:#fff}
 .laptop{position:absolute;width:86%}
 .laptop .lid{background:#0f0f10;border-radius:14px 14px 0 0;padding:2.4% 2.4% 0;box-shadow:inset 0 0 0 1.5px #3a3a3d}
 .laptop .scr{aspect-ratio:16/10;overflow:hidden;background:#fff;border-radius:3px 3px 0 0}
@@ -424,6 +424,14 @@ a.scene{display:block;color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){.lb[open],.lb[open]::backdrop{animation:none}}
 
 .worked .lg .more{align-self:center;font-size:15px;font-weight:500;color:var(--ink2);white-space:nowrap}
+
+/* mobile spacing fixes */
+@media (max-width:760px){
+ .contact{margin-inline:12px;border-radius:28px;margin-bottom:12px}
+ .ba{gap:16px;padding:16px}
+ .ba figcaption{flex-direction:column;align-items:flex-start;gap:2px}
+ .phone{padding:4px}
+}
 </style>
 </head>
 <body>

@@ -196,8 +196,8 @@ footer .flogo{width:24px;height:16px;fill:currentColor;vertical-align:-3px;margi
 .chips span{display:flex;align-items:center;gap:6px}
 .info .btn{margin-top:28px;align-self:flex-start}
 /* devices */
-.phone{position:absolute;width:31%;aspect-ratio:9/19.3;background:#0f0f10;border-radius:34px;padding:7px;box-shadow:0 30px 50px -24px rgba(0,0,0,.45),inset 0 0 0 1.5px #3a3a3d}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:27px;background:#fff}
+.phone{position:absolute;width:31%;aspect-ratio:9/19.3;background:#0f0f10;border-radius:15%/7%;padding:7px;box-shadow:0 30px 50px -24px rgba(0,0,0,.45),inset 0 0 0 1.5px #3a3a3d}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:12.5%/5.9%;background:#fff}
 .laptop{position:absolute;width:86%}
 .laptop .lid{background:#0f0f10;border-radius:14px 14px 0 0;padding:2.4% 2.4% 0;box-shadow:inset 0 0 0 1.5px #3a3a3d}
 .laptop .scr{aspect-ratio:16/10;overflow:hidden;background:#fff;border-radius:3px 3px 0 0}
@@ -404,7 +404,7 @@ body{--sf:light-dark(#e3e2de,#1d1e21)}
 .pc{background:var(--sf);border-radius:26px;padding:22px 24px;display:grid;grid-template-columns:52px 1fr 1fr;gap:18px;align-items:start}
 .pc .badge{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--panel)}
 .pc .badge .ic{width:22px;height:22px;color:var(--pen)}
-.pc h3{font-size:20px;grid-column:2/-1;margin-top:2px}
+.pc h3{font-size:20px;grid-column:2/-1;margin:0;align-self:center;line-height:1.2}
 .pc div small{display:block;font:500 12px var(--mono);color:var(--ink2)}
 .pc div p{margin-top:4px;font-size:15px}
 .pc .need{grid-column:2}.pc .fear{grid-column:3}
@@ -587,6 +587,14 @@ body{--sf:light-dark(#e3e2de,#1d1e21)}
 .btn.ghost.fill{color:var(--bg)}
 @media (hover:hover){.mailbtn:hover{background:var(--ink)}}
 @media (prefers-reduced-motion:reduce){.btn::before,.mailbtn::before{transition:none}}
+
+/* mobile spacing fixes */
+@media (max-width:760px){
+ .contact{margin-inline:12px;border-radius:28px;margin-bottom:12px}
+ .ba{gap:16px;padding:16px}
+ .ba figcaption{flex-direction:column;align-items:flex-start;gap:2px}
+ .phone{padding:4px}
+}
 </style>
 </head>
 <body>
@@ -646,9 +654,9 @@ body{--sf:light-dark(#e3e2de,#1d1e21)}
   <div class="cdots"></div>
   <span class="cchip pill p1"><svg class="ic"><use href="#i-brand"/></svg>Brand</span>
   <span class="cchip pill p2"><svg class="ic"><use href="#i-laptop"/></svg>App</span>
-  <img src="/img/ap/splash.webp" alt="AnekaPay splash screen" style="position:relative;width:clamp(120px,20%,240px);border-radius:28px;box-shadow:0 30px 60px -30px rgba(20,24,40,.45);margin-top:40px">
-  <img src="/img/ap-home.webp" alt="AnekaPay home screen" style="position:relative;width:clamp(140px,24%,290px);border-radius:28px;box-shadow:0 30px 60px -30px rgba(20,24,40,.45)">
-  <img src="/img/ap-mission.webp" alt="AnekaPay missions screen" style="position:relative;width:clamp(120px,20%,240px);border-radius:28px;box-shadow:0 30px 60px -30px rgba(20,24,40,.45);margin-top:40px">
+  <img src="/img/ap/splash.webp" alt="AnekaPay splash screen" style="position:relative;width:clamp(120px,20%,240px);border-radius:14%/6.6%;box-shadow:0 30px 60px -30px rgba(20,24,40,.45);margin-top:40px">
+  <img src="/img/ap-home.webp" alt="AnekaPay home screen" style="position:relative;width:clamp(140px,24%,290px);border-radius:14%/6.6%;box-shadow:0 30px 60px -30px rgba(20,24,40,.45)">
+  <img src="/img/ap-mission.webp" alt="AnekaPay missions screen" style="position:relative;width:clamp(120px,20%,240px);border-radius:14%/6.6%;box-shadow:0 30px 60px -30px rgba(20,24,40,.45);margin-top:40px">
  </div>
  <div class="cstats">
   <div class="cst"><div class="cnum">50K+</div><p>downloads on Google Play</p></div>
