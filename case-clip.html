@@ -507,6 +507,30 @@ body{--sf:light-dark(#e3e2de,#1d1e21)}
 }
 @media (max-width:560px){.stage .pill{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important}.anim{--draw:1 !important}}
+
+/* page transitions: card opens into the case page */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root){animation:.3s ease both vt-out}
+::view-transition-new(root){animation:.45s .1s ease both vt-in}
+::view-transition-old(*):not(::view-transition-old(root)),::view-transition-new(*):not(::view-transition-new(root)){height:100%;object-fit:cover}
+::view-transition-image-pair(*){overflow:hidden;border-radius:28px}
+::view-transition-image-pair(root){border-radius:0}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(16px)}}
+/* arrow swap on buttons */
+.arw{position:relative;display:inline-block;width:16px;height:16px;overflow:hidden;flex:none;vertical-align:middle}
+.arw .ic{position:absolute;inset:0;width:16px;height:16px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.arw .ic+.ic{transform:translateX(-130%)}
+:is(a,button):hover .arw .ic:first-child{transform:translateX(130%)}
+:is(a,button):hover .arw .ic+.ic{transform:none}
+.btn{transition:background .25s,color .25s,transform .25s}
+.btn:not(.ghost):hover{background:var(--pen);color:#fff}
+.btn:active{transform:scale(.97)}
+
+.next .arw{position:absolute;right:clamp(28px,5vw,56px);top:50%;width:48px;height:48px;margin-top:-24px}
+.next .arw .ic{position:absolute;inset:0;right:auto;top:0;width:48px;height:48px;margin:0}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.arw .ic{transition:none}}
 </style>
 </head>
 <body>
@@ -554,7 +578,7 @@ body{--sf:light-dark(#e3e2de,#1d1e21)}
 <section class="w chero">
  <a class="back" href="index.html#work"><svg class="ic"><use href="#i-back"/></svg>All work</a>
  <div class="eyebrow"><span class="ctag">lynk.id</span><span class="ctag n">Marketplace</span><span class="ctag n">3 user roles</span></div>
- <h1>Clip Campaign. <span>Turning fans into a paid distribution channel.</span></h1>
+ <h1 style="view-transition-name:t-clip">Clip Campaign. <span>Turning fans into a paid distribution channel.</span></h1>
  <p class="sub">Creators pay clippers to repost short clips of their content, at a fixed rate per 1,000 views. I designed it end to end across three sides: the creator who funds it, the clipper who earns from it, and the admin who keeps it fair.</p>
  <div class="facts">
   <div><small>Role</small><b>Product Designer, with the PM</b></div>
@@ -562,7 +586,7 @@ body{--sf:light-dark(#e3e2de,#1d1e21)}
   <div><small>Timeline</small><b>~2 weeks for v1</b></div>
   <div><small>Platform</small><b>Web dashboard + back office</b></div>
  </div>
- <div class="stage anim">
+ <div class="stage anim" style="view-transition-name:v-clip">
   <div class="cdots"></div>
   <span class="cchip pill p1"><svg class="ic"><use href="#i-user"/></svg>Creator view</span>
   <span class="cchip pill p2"><svg class="ic"><use href="#i-pen"/></svg>Clipper view</span>
@@ -680,7 +704,7 @@ body{--sf:light-dark(#e3e2de,#1d1e21)}
 <section class="w sec">
  <div class="q"><svg class="ic"><use href="#i-book"/></svg>Reflection</div>
  <p class="reflect">A marketplace feature is really a trust system. <span>Next time I'd push earlier for a shared campaign health dashboard, so creators can see what a good campaign looks like.</span></p>
- <a class="next" href="case-anekapay.html"><small>Next case study</small><b>AnekaPay</b><svg class="ic"><use href="#i-arrow"/></svg></a>
+ <a class="next" href="case-anekapay.html"><small>Next case study</small><b>AnekaPay</b><span class="arw" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg><svg class="ic"><use href="#i-arrow"/></svg></span></a>
 </section>
 </main>
 <footer><div class="w"><span><svg class="flogo" aria-hidden="true"><use href="#i-logo-line"/></svg>© 2026 Bangkit Dandy</span><span>Case study · Clip Campaign</span></div></footer>

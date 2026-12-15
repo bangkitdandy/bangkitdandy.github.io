@@ -353,6 +353,36 @@ header.top.float .burger{border-color:transparent}
  .tabs button{padding:0 10px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important}.anim{--draw:1 !important}.sheet{transform:none !important}}
+
+/* page transitions: card opens into the case page */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(root){animation:.3s ease both vt-out}
+::view-transition-new(root){animation:.45s .1s ease both vt-in}
+::view-transition-old(*):not(::view-transition-old(root)),::view-transition-new(*):not(::view-transition-new(root)){height:100%;object-fit:cover}
+::view-transition-image-pair(*){overflow:hidden;border-radius:28px}
+::view-transition-image-pair(root){border-radius:0}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(16px)}}
+/* arrow swap on buttons */
+.arw{position:relative;display:inline-block;width:16px;height:16px;overflow:hidden;flex:none;vertical-align:middle}
+.arw .ic{position:absolute;inset:0;width:16px;height:16px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.arw .ic+.ic{transform:translateX(-130%)}
+:is(a,button):hover .arw .ic:first-child{transform:translateX(130%)}
+:is(a,button):hover .arw .ic+.ic{transform:none}
+.btn{transition:background .25s,color .25s,transform .25s}
+.btn:not(.ghost):hover{background:var(--pen);color:#fff}
+.btn:active{transform:scale(.97)}
+
+.next .arw{position:absolute;right:clamp(28px,5vw,56px);top:50%;width:48px;height:48px;margin-top:-24px}
+.next .arw .ic{position:absolute;inset:0;right:auto;top:0;width:48px;height:48px;margin:0}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.arw .ic{transition:none}}
+
+/* cursor bubble over case visuals */
+a.scene{display:block;color:inherit;text-decoration:none}
+.cur{position:fixed;left:0;top:0;z-index:90;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;background:var(--pen);color:#fff;display:grid;place-content:center;justify-items:center;gap:6px;text-align:center;font:600 14px/1.2 var(--sans);pointer-events:none;transform:translate3d(var(--x,-200px),var(--y,-200px),0) scale(var(--s,0));opacity:0}
+.cur .ic{width:20px;height:20px;transform:rotate(-45deg)}
+@media (hover:hover) and (pointer:fine){.cur{opacity:1}a.scene{cursor:none}}
 </style>
 </head>
 <body>
@@ -398,7 +428,7 @@ header.top.float .burger{border-color:transparent}
   <div>
    <h1 data-spec="H1 · Inter Tight 600 · 96/1.0">Product designer who ships in code.</h1>
    <p class="sub" data-spec="Body L · Inter 18/1.6 · max 46ch">I design product features for <b>lynk.id</b> and <b>AnekaPay</b>, then hand them off as production-ready HTML and CSS, every state included. AI does the heavy lifting. I make the calls.</p>
-   <div class="cta" data-spec="Button · 46h · radius full · gap 10"><a class="btn" href="#work">See selected work <svg class="ic"><use href="#i-arrow"/></svg></a><a class="btn ghost" href="#contact">Get in touch</a></div>
+   <div class="cta" data-spec="Button · 46h · radius full · gap 10"><a class="btn" href="#work">See selected work <span class="arw" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg><svg class="ic"><use href="#i-arrow"/></svg></span></a><a class="btn ghost" href="#contact">Get in touch</a></div>
    <div class="tags"><span><svg class="ic"><use href="#i-layers"/></svg>Product UI</span><span><svg class="ic"><use href="#i-code"/></svg>Design in code</span><span><svg class="ic"><use href="#i-brand"/></svg>Brand identity</span></div>
   </div>
   <div class="stack" id="stack" aria-label="One feature shown as a design file, then code, then the shipped screen">
@@ -530,36 +560,36 @@ const CASES=[
   pitch:'Creators paid for promo clips but could not tell which views were real. Clip Campaign lets them fund a budget, and pays clippers only for views counted from connected accounts.',
   metric:['~Rp60M','paid out to clippers so far'],
   chips:[['i-users','Creator, clipper, admin'],['i-clock','v1 in about 2 weeks']],
-  link:'case-clip.html',
+  link:'case-clip.html',vt:'clip',
   scene:`<div class="laptop" style="left:7%;top:16%"><div class="lid"><div class="scr"><img src="img/clip-clipper-html.webp" width="1200" height="825" alt="Clipper dashboard of Clip Campaign, built in HTML" loading="lazy"></div></div><div class="base"></div></div>
   <div class="win" style="right:4%;bottom:9%"><div class="bar"><i></i><i></i><i></i></div><img src="img/clip-creator.webp" width="1100" height="690" alt="Creator dashboard of Clip Campaign" loading="lazy"></div>`},
  {icon:'i-brand',title:'AnekaPay',type:'Brand and Android app for warung owners',
   pitch:'Kiosaneka changed owners and needed a new name, a new brand and a simpler app. I drew the logo, then designed an app where points pay bills, missions earn points, and Juragan tiers reward loyal shops.',
   metric:['50K+','downloads on Play Store'],
   chips:[['i-star','4.9 rating on Play Store'],['i-layers','Logo to design system, solo']],
-  link:'case-anekapay.html',
+  link:'case-anekapay.html',vt:'anekapay',
   scene:`<div class="phone" style="left:17%;top:9%"><img src="img/ap-home.webp" width="420" height="1252" alt="AnekaPay home screen" loading="lazy"></div>
   <div class="phone" style="left:52%;top:17%"><img src="img/ap-mission.webp" width="420" height="936" alt="AnekaPay missions screen" loading="lazy"></div>`},
  {icon:'i-layers',title:'lynk.id homepage',type:'Information architecture and UI',
   pitch:'The old homepage sold one feature, so new visitors thought lynk.id was just a link in bio. I reordered the story so the whole product shows up right after the hero.',
   metric:['1→7','features visible after the hero'],
   chips:[['i-grid','New section order'],['i-chart','29% shorter page']],
-  link:'case-lynk-homepage.html',
+  link:'case-lynk-homepage.html',vt:'lynk',
   scene:`<div class="laptop long" style="left:7%;top:18%"><div class="lid"><div class="scr"><img src="img/lynk-after.webp" width="703" height="2400" alt="New lynk.id homepage, full page" loading="lazy"></div></div><div class="base"></div></div>
   <span class="hint"><svg class="ic"><use href="#i-arrow"/></svg>Hover to scroll the page</span>`}
 ];
 const ic=n=>`<svg class="ic"><use href="#${n}"/></svg>`;
 document.getElementById('cases').innerHTML=CASES.map((c,i)=>`
 <article class="card w" style="top:${84+i*16}px"><div class="in">
- <div class="scene">${c.scene}</div>
+ <a class="scene" href="${c.link}" aria-label="Read the ${c.title} case study" tabindex="-1" style="view-transition-name:v-${c.vt}">${c.scene}</a>
  <div class="info">
   <div class="badge">${ic(c.icon)}</div>
-  <h3>${c.title}</h3>
+  <h3 style="view-transition-name:t-${c.vt}">${c.title}</h3>
   <p class="type">${c.type}</p>
   <p class="pitch">${c.pitch}</p>
   <div class="metric"><b>${c.metric[0]}</b><small>${c.metric[1]}</small></div>
   <div class="chips">${c.chips.map(x=>`<span>${ic(x[0])}${x[1]}</span>`).join('')}</div>
-  ${c.link?`<a class="btn" href="${c.link}">Read case study ${ic('i-arrow')}</a>`:''}
+  ${c.link?`<a class="btn" href="${c.link}">Read case study <span class="arw" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg><svg class="ic"><use href="#i-arrow"/></svg></span></a>`:''}
  </div>
 </div></article>`).join('');
 
@@ -720,6 +750,21 @@ if(!reduce){
  document.querySelectorAll('[data-to]').forEach(el=>counter.observe(el));
 }
 }
+
+/* cursor bubble */
+(()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+const c=document.createElement('div');c.className='cur';c.setAttribute('aria-hidden','true');
+c.innerHTML='<span>View<br>case study</span><svg class="ic"><use href="#i-arrow"/></svg>';document.body.append(c);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let x=-200,y=-200,tx=x,ty=y,s=0,ts=0,raf=0;
+const tick=()=>{const k=still?1:.2;x+=(tx-x)*k;y+=(ty-y)*k;s+=(ts-s)*(still?1:.18);
+ c.style.setProperty('--x',x+'px');c.style.setProperty('--y',y+'px');c.style.setProperty('--s',s.toFixed(3));
+ raf=(Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(ts-s)>.02)?requestAnimationFrame(tick):0};
+const go=()=>{raf||(raf=requestAnimationFrame(tick))};
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;ts=e.target.closest&&e.target.closest('a.scene')?1:0;if(s<.01&&ts){x=tx;y=ty}go()},{passive:true});
+addEventListener('scroll',()=>{if(ts){ts=0;go()}},{passive:true});
+document.addEventListener('pointerleave',()=>{ts=0;go()});
+})();
 </script>
 </body>
 </html>
