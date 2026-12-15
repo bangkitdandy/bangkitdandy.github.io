@@ -422,6 +422,8 @@ a.scene{display:block;color:inherit;text-decoration:none}
 .lb .count{margin-left:auto;align-self:center;font:500 13px var(--mono);color:var(--ink2)}
 @media (max-width:760px){.lb .in{grid-template-columns:minmax(0,1fr)}.lb .tx{padding:4px 8px 12px}}
 @media (prefers-reduced-motion:reduce){.lb[open],.lb[open]::backdrop{animation:none}}
+
+.worked .lg .more{align-self:center;font-size:15px;font-weight:500;color:var(--ink2);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -525,7 +527,7 @@ a.scene{display:block;color:inherit;text-decoration:none}
    <div class="bot"><div class="num" data-to="3">3</div><p>user roles designed for Clip Campaign v1, in about 2 weeks</p></div>
   </article>
  </div>
- <div class="worked"><span>Worked on</span><div class="lg"><b>lynk.id</b><b>AnekaPay</b><b>Jakmall</b><b>Blipcom</b></div></div>
+ <div class="worked"><span>Worked on</span><div class="lg"><b>lynk.id</b><b>AnekaPay</b><b>Jakmall</b><b>Blipcom</b><span class="more">and more</span></div></div>
 </section>
 
 <section class="sec" id="work">
@@ -571,11 +573,10 @@ a.scene{display:block;color:inherit;text-decoration:none}
   <div class="photo"><div><svg class="ic"><use href="#i-user"/></svg>Photo coming soon</div></div>
   <div>
    <div class="bio">
-    <p>I'm <b>Bangkit Dandy</b>, a product designer based in Indonesia. I studied visual communication design at ISI Yogyakarta, which is why I still draw logos and brand systems myself.</p>
+    <p>I'm <b>Bangkit Dandy</b>, a product designer based in Jakarta, Indonesia. I studied visual communication design at ISI Yogyakarta, and visual identity is still a core skill: I design logos and brand systems end to end, like the AnekaPay rebrand.</p>
     <p>Most of my work is on products where money moves: creators selling and getting paid on <b>lynk.id</b>, and warung owners paying bills with points on <b>AnekaPay</b>.</p>
    </div>
    <div class="tl" id="tl"></div>
-   <div class="side"><svg class="ic"><use href="#i-chart"/></svg>On the side I run Tiba-Tiba Finance, a dividend investing account on Instagram.</div>
   </div>
  </div>
 </section>
@@ -655,7 +656,7 @@ fbar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.ge
  [...grid.children].forEach(c=>{const show=f==='all'||c.dataset.cats.split(' ').includes(f);c.hidden=!show;c.classList.remove('on');if(show){const d=n++*90;setTimeout(()=>c.classList.add('on'),40+d)}});
 });
 
-const TL=[['2009','i-book','Started at ISI Yogyakarta','Visual communication design'],['2011–2016','i-laptop','Freelance designer','Logos, brand and web, while studying'],['2016','i-cap','Graduated from ISI Yogyakarta',''],['2017','i-case','UI/UX Designer, Jakmall.com','E-commerce'],['2018–now','i-case','UI Designer, Blipcom','Building and maintaining lynk.id'],['2024–now','i-star','Freelance product designer, AnekaPay','Brand, app and design system']];
+const TL=[['2009','i-book','Started at ISI Yogyakarta','Visual communication design'],['2011–2016','i-laptop','Freelance designer','Logos, brand and web, while studying'],['2016','i-cap','Graduated from ISI Yogyakarta',''],['2017','i-case','UI/UX Designer, Jakmall.com','E-commerce'],['2018–now','i-case','UI/UX Designer, Blipcom','lynk.id and other Blipcom clients'],['2024–now','i-star','Freelance product designer, AnekaPay','Brand, app and design system']];
 document.getElementById('tl').innerHTML=TL.map(t=>`<div class="${t[0].includes('now')?'now':''}"><b>${t[0]}</b>${ic(t[1])}<span>${t[2]}${t[3]?`<small>${t[3]}</small>`:''}</span></div>`).join('');
 
 /* top bar: full width at the top, shrinks into a floating pill after scrolling */
